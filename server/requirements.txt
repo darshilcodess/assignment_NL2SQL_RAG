@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+qdrant-client>=1.9.0
+openai
+watchdog
+pypdf
+defusedxml
+python-dotenv
+asyncpg
+sqlglot
+requests
+pydantic-settings
+python-multipart
