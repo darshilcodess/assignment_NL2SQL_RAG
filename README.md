@@ -25,13 +25,13 @@ A production-ready Enterprise AI solution that combines **Retrieval-Augmented Ge
 
 ## 🛠️ Technology Stack
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React, Vite, Vanilla CSS (Glassmorphism), Lucide Icons |
-| **Backend** | FastAPI (Python), Uvicorn, SQLAlchemy |
-| **AI/ML** | OpenAI (GPT-4o, text-embedding-3-small), LangChain principles |
-| **Databases** | PostgreSQL (Relational), Qdrant (Vector) |
-| **DevOps** | Docker, Docker Compose, Python Watchdog |
+| Layer               | Technologies                                                  |
+| :------------------ | :------------------------------------------------------------ |
+| **Frontend**  | React, Vite, Vanilla CSS (Glassmorphism), Lucide Icons        |
+| **Backend**   | FastAPI (Python), Uvicorn, SQLAlchemy                         |
+| **AI/ML**     | OpenAI (GPT-4o, text-embedding-3-small), LangChain principles |
+| **Databases** | PostgreSQL (Relational), Qdrant (Vector)                      |
+| **DevOps**    | Docker, Docker Compose, Python Watchdog                       |
 
 ---
 
@@ -96,6 +96,7 @@ docker-compose up --build
 If you prefer running components individually:
 
 **Backend:**
+
 ```bash
 cd server
 python -m venv venv
@@ -105,6 +106,7 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 **Frontend:**
+
 ```bash
 cd client
 npm install
@@ -116,10 +118,12 @@ npm run dev
 ## 🔍 System Workflows
 
 ### Ingestion Pipeline
+
 1. **GST PDFs**: Dropped into `gst_docs/` -> Watchdog detects -> Chunking -> OpenAI Embeddings -> Qdrant.
 2. **Invoices**: Uploaded via UI -> GPT-4o extracts structured data (XML) -> Parsed into PostgreSQL.
 
 ### Query Flow
+
 1. User enters: *"What is the GST rate for textiles and how many invoices exceed ₹50,000?"*
 2. **Orchestrator** classifies as `HYBRID`.
 3. **RAG Service** fetches textile rates from GST PDFs.
@@ -133,7 +137,3 @@ npm run dev
 - **RAG**: "Which services are exempt from GST under the 2017 Act?"
 - **NL2SQL**: "Show me the total tax collected in December 2023."
 - **Hybrid**: "According to GST law, is electronic manufacturing eligible for input credit, and what is the total value of electronic invoices recorded?"
-
----
-
-*Built with ❤️ by Antigravity Agent*
